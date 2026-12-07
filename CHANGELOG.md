@@ -1,3 +1,9 @@
+## 0.9.0 – Release Candidate
+
+- Konsistente Offline-Cache-Versionen und manuelle Update-Freigabe.
+- Monotone Zeitmessung, Spielstandvalidierung, Schutz des Logikstarts und Kontrastkorrektur.
+- 21 Logiktests; native und Browser-Praxistests ausstehend.
+
 ## 0.6.0
 - Kompakte Oberfläche, Restzähler, Neustart-Smiley, einklappbare Einstellungen, Zahlenfarben, Fehlmarkierungen, optionale Ton/Vibration und Vollbild.
 

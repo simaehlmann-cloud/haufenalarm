@@ -1,28 +1,22 @@
-# Prüfbericht 0.5.0
-Basis: Haufenalarm 0.4.0 ZIP; Drawmory ZIP als Referenz für vorhandene zweisprachige App-Struktur. Capacitor bleibt erhalten.
+# Qualitätsprüfung 0.9.0
 
-## Ergebnisse
-- 18 Node-Logiktests bestanden (14 vorhandene, 4 neue: Markierungslimit und drei Schnellaufdeckfälle).
-- JavaScript-Syntaxprüfung aller Module bestanden.
-- Chromium-Browsertest versucht, Navigation durch Umgebung mit ERR_BLOCKED_BY_ADMINISTRATOR blockiert. Keine Aussage über erfolgreiche UI-, Touch-, Offline- oder Worker-Integrationstests.
-- npm lockfile-Erzeugung fehlgeschlagen: EAI_AGAIN registry.npmjs.org. Keine Abhängigkeitsprüfung oder reproduzierbaren nativen Builds bestätigt.
-- Android und iOS nicht gebaut; iOS-Simulatorworkflow ist ungetestet, keine Signierung.
+Basis: Repository 0.6.0.
 
-## Offene Risiken
-- Spielstandvalidierung ist strukturell begrenzt; beschädigte oder manipulierte lokale Daten nicht umfassend getestet.
-- Tagesrätsel kann weiterhin scheitern, insbesondere bei hoher Schwierigkeit; Wiederholung verwendet nächsten deterministischen Seed. Tagesrätsel der alten Version sind nicht identisch.
-- Worker-Timeout 30 Sekunden; auf langsamen Geräten prüfen.
-- Schnellaufdecken kann mehrere Felder öffnen, auch im Einzelfeldmodus (bewusste zusätzliche Aktion).
-- Lange Berührung, Scrollen, Zoom, Kontraste, Screenreader, Sprachwechsel und Cache-Update auf echten Geräten prüfen.
-- Rechtstexte nicht juristisch geprüft. Betreiberangaben vor Veröffentlichung verifizieren.
-- Keine vollständige Architektur-Neufassung, kein Security-Audit der Abhängigkeiten, keine Store-Freigabe.
-- Eigene Feldgrößen, Vollbild, Sound, Vibration, Statistik, Duellserien und eigene Grafiken verschoben.
+## Änderungen
+- Service Worker lädt neue Dateien ohne HTTP-Cache in einen eigenen Versionscache; neue Version wird nach Zustimmung aktiviert. Beim Übergang von 0.6.0 kann ein Schließen aller Tabs nötig sein, da der alte Client keinen Update-Button besitzt.
+- Zeitmessung mit performance.now statt Systemuhr; gespeicherte Sekunden bleiben erhalten.
+- Spielstandprüfung für Dimensionen, Zelltypen, Nachbarzahlen, Minenzahl und Status.
+- Vorabmarkierungen im Ohne-Raten-Modus gesperrt.
+- Niederlage hat Vorrang vor Sieg; Vibrationsfehler werden abgefangen.
+- Kontrast und Tastaturfokus verbessert.
 
-## 0.5.2
-19 automatisierte Tests, darunter 900 reproduzierbare normale Erstzüge über alle Größen und Aufdeckmodi. Ein experimentelles Limit für Logikstarts wurde verworfen, weil es die Generierung stark beeinträchtigte. Browser- und Gerätetests stehen aus. Alte laufende Spielstände werden nicht übernommen; Bestzeiten bleiben erhalten.
+## Nachweise
+- 21 Node-Tests bestanden, darunter 900 normale Startsimulationen.
+- JavaScript-Syntax geprüft.
+- Browser-Testversuch mit Chromium durch ERR_BLOCKED_BY_ADMINISTRATOR beim lokalen HTTP-Aufruf blockiert. Keine Aussage über erfolgreiche Browser-/Offline-/Update-Tests.
+- npm-Lockfile nicht erzeugbar: Capacitor-Pakete nicht im lokalen Cache. Keine Abhängigkeits-Sicherheitsprüfung.
+- Android-Debug- und iOS-Simulator-Workflows vorhanden, nicht ausgeführt. Signierte AAB/iOS-Archive, Store-Metadaten, native Icons und Geräteprüfungen fehlen.
+- Rechtstexte vorhanden, keine juristische Freigabe.
 
-## 0.6.0
-- 19 vorhandene Engine-Tests erfolgreich, einschließlich 900 normaler Spielstarts.
-- JavaScript-Syntax geprüft. Spielstandschema unverändert.
-- Browser-/Gerätetests, native Builds, Audio/Vibration und Vollbild auf realen Geräten noch offen.
-- Keine neue Icon-Grafik; bestehende Assets bleiben erhalten.
+## Veröffentlichung
+Klassisch bleibt Standard, keine automatische Pages-Veröffentlichung. Vor 1.0.0 Gerätetests und native Builds durchführen.
