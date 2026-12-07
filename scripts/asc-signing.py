@@ -61,6 +61,28 @@ def env_out(**values):
                 f.write(f'{k}={v}\n')
 
 
+
+def existing_certificate():
+    """Uses the distribution certificate from the DIST_P12_BASE64 / DIST_P12_PASSWORD secrets."""
+    text = ''.join(l for l in os.environ['DIST_P12_BASE64'].splitlines() if not l.startswith('-----'))
+    data = base64.b64decode(''.join(text.split()))
+    try:
+        key, cert, _ = pkcs12.load_key_and_certificates(data, os.environ.get('DIST_P12_PASSWORD', '').encode() or None)
+    except ValueError as e:
+        sys.exit(f'::error::Die .p12-Datei aus DIST_P12_BASE64 lässt sich nicht öffnen (Passwort in DIST_P12_PASSWORD prüfen): {e}')
+    if key is None or cert is None:
+        sys.exit('::error::Die .p12-Datei enthält kein Zertifikat mit privatem Schlüssel.')
+    print('Zertifikat aus Secret:', cert.subject.rfc4514_string(), 'gültig bis', cert.not_valid_after_utc.date())
+    for ctype in ('DISTRIBUTION', 'IOS_DISTRIBUTION'):
+        res = call('GET', '/certificates?' + urllib.parse.urlencode({'filter[certificateType]': ctype, 'limit': 200}))
+        for c in res.get('data', []):
+            try:
+                if int(c['attributes'].get('serialNumber', ''), 16) == cert.serial_number:
+                    return key, cert, c['id']
+            except ValueError:
+                pass
+    sys.exit('::error::Das Zertifikat aus DIST_P12_BASE64 ist kein gültiges Distribution-Zertifikat dieses Teams (abgelaufen oder widerrufen?).')
+
 def setup():
     out = os.environ['OUT_DIR']
     bundle = os.environ['BUNDLE_ID']
@@ -77,16 +99,19 @@ def setup():
         if p['attributes']['name'].startswith(PROFILE_PREFIX):
             call('DELETE', f'/profiles/{p["id"]}')
 
-    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-    csr = (x509.CertificateSigningRequestBuilder()
-           .subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, 'Haufenalarm CI')]))
-           .sign(key, hashes.SHA256()))
-    csr_pem = csr.public_bytes(serialization.Encoding.PEM).decode()
-    cert_res = call('POST', '/certificates', {'data': {'type': 'certificates', 'attributes': {
-        'certificateType': 'DISTRIBUTION', 'csrContent': csr_pem}}})
-    cert_id = cert_res['data']['id']
-    env_out(CERT_ID=cert_id)
-    cert = x509.load_der_x509_certificate(base64.b64decode(cert_res['data']['attributes']['certificateContent']))
+    if os.environ.get('DIST_P12_BASE64', '').strip():
+        key, cert, cert_id = existing_certificate()
+    else:
+        key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        csr = (x509.CertificateSigningRequestBuilder()
+               .subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, 'Haufenalarm CI')]))
+               .sign(key, hashes.SHA256()))
+        csr_pem = csr.public_bytes(serialization.Encoding.PEM).decode()
+        cert_res = call('POST', '/certificates', {'data': {'type': 'certificates', 'attributes': {
+            'certificateType': 'DISTRIBUTION', 'csrContent': csr_pem}}})
+        cert_id = cert_res['data']['id']
+        env_out(CERT_ID=cert_id)  # only certificates created here are revoked in cleanup
+        cert = x509.load_der_x509_certificate(base64.b64decode(cert_res['data']['attributes']['certificateContent']))
 
     name = PROFILE_PREFIX + time.strftime('%Y%m%d%H%M%S')
     prof_res = call('POST', '/profiles', {'data': {'type': 'profiles',
