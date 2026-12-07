@@ -30,6 +30,8 @@ npx capacitor-assets generate --ios --iconBackgroundColor '#245b43' --splashBack
 # Version shown in TestFlight and a new, increasing build number for each upload
 sed -i '' "s/MARKETING_VERSION = [^;]*;/MARKETING_VERSION = $VERSION;/g" "$PBX"
 sed -i '' "s/CURRENT_PROJECT_VERSION = [^;]*;/CURRENT_PROJECT_VERSION = $BUILD;/g" "$PBX"
+# Apple requires iOS 15.0 or later from April 2027
+sed -i '' "s/IPHONEOS_DEPLOYMENT_TARGET = [^;]*;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g" "$PBX"
 
 npx cap sync ios
 echo "Fertig. Jetzt: npx cap open ios"
