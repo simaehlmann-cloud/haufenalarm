@@ -1,3 +1,7 @@
+## 1.0.0 – Erste App-Store-Version
+- Versionsnummer 1.0.0 (im App Store als 1.0), inhaltlich wie 0.9.2.
+- TestFlight-Upload über GitHub Actions ohne Mac (testflight.yml, scripts/asc-signing.py), optional mit vorhandenem Verteilungszertifikat.
+
 ## 0.9.2 – TestFlight-Vorbereitung
 - Erster Zug im normalen Spiel: Startfeld und Nachbarn sind haufenfrei, kein Raten beim zweiten Zug.
 - Kompakteres iPhone-Layout: Spielfeld 9 × 9 komplett sichtbar, Feldgröße passt sich schmalen Displays an, Safe Areas (Notch) berücksichtigt.

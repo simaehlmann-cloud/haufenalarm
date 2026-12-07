@@ -5,7 +5,8 @@
 set -eu
 
 BUILD="${1:-$(date +%Y%m%d%H%M)}"
-VERSION="$(node -p "require('./package.json').version")"
+# App Store version: 1.0.0 in package.json becomes 1.0, matching the version prepared in App Store Connect
+VERSION="$(node -p "require('./package.json').version.replace(/\\.0$/, '')")"
 PLIST="ios/App/App/Info.plist"
 PBX="ios/App/App.xcodeproj/project.pbxproj"
 

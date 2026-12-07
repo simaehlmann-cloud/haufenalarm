@@ -1,7 +1,7 @@
 # Haufenalarm – Die Parkdetektive
 **TestFlight:** Schritt-für-Schritt-Anleitung in [TESTFLIGHT.md](TESTFLIGHT.md), Einrichtung per `sh scripts/ios-setup.sh`.
 
-Gewaltfreies Gelegenheitsspiel. Version 0.9.2, zweisprachiger Prototyp ohne Werbung, Tracking oder Server. Einzelspiel und lokales Duell, drei Schwierigkeitsgrade, sichere erste Öffnung, Markierungen, Timer und Offline-PWA.
+Gewaltfreies Gelegenheitsspiel. Version 1.0.0, zweisprachiger Prototyp ohne Werbung, Tracking oder Server. Einzelspiel und lokales Duell, drei Schwierigkeitsgrade, sichere erste Öffnung, Markierungen, Timer und Offline-PWA.
 
 ## Lokal starten
 Node.js 22 für Tests und native Builds. Für die Webversion genügt Python 3:
