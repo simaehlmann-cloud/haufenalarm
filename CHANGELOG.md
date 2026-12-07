@@ -1,3 +1,6 @@
+## 0.6.0
+- Kompakte Oberfläche, Restzähler, Neustart-Smiley, einklappbare Einstellungen, Zahlenfarben, Fehlmarkierungen, optionale Ton/Vibration und Vollbild.
+
 # Changelog
 ## 0.5.0
 - Corrected footer translation, record labels, title updates and daily controls.
@@ -10,3 +13,12 @@
 ## 0.5.1
 - Cloudflare Pages und Direktupload vorbereitet; GitHub Pages nur manuell.
 - Zweisprachige Hosting-Datenschutzhinweise und HTTP-Sicherheitsheader.
+
+## 0.5.2
+- Normale Zufallsspiele starten mit einem sicheren Zahlenfeld, unabhängig vom Aufdeckmodus.
+- Logikmodus und Tagesrätsel behalten die bisherige Generierung, damit lösbare Starts nicht unnötig ausgeschlossen werden.
+- Neuer Sitzungsschlüssel und PWA-Cache; Bestzeiten bleiben erhalten.
+
+## 0.5.3
+- Sichtbare Rest-/Gesamtzahl, Markierungen und standardmäßig aktive Spielzeit direkt über dem Spielfeld.
+- Neue Sitzungsversion; Bestzeiten bleiben erhalten.

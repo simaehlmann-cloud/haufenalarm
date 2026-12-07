@@ -1,4 +1,4 @@
-# Veröffentlichung 0.5.1
+# Veröffentlichung 0.6.0
 
 ## Privates GitHub-Repository
 Unter https://github.com/new ein Repository `haufenalarm` als **Private** erstellen. Inhalt des Ordners haufenalarm inklusive .github hochladen, Branch main. Keine öffentliche GitHub-Pages-Veröffentlichung aktivieren. Alternativ lokal nach Anmeldung mit GitHub CLI: `gh repo create haufenalarm --private --source=. --push` (vorher git init -b main, git add ., git commit). 

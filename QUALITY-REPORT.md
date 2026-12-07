@@ -17,3 +17,12 @@ Basis: Haufenalarm 0.4.0 ZIP; Drawmory ZIP als Referenz für vorhandene zweispra
 - Rechtstexte nicht juristisch geprüft. Betreiberangaben vor Veröffentlichung verifizieren.
 - Keine vollständige Architektur-Neufassung, kein Security-Audit der Abhängigkeiten, keine Store-Freigabe.
 - Eigene Feldgrößen, Vollbild, Sound, Vibration, Statistik, Duellserien und eigene Grafiken verschoben.
+
+## 0.5.2
+19 automatisierte Tests, darunter 900 reproduzierbare normale Erstzüge über alle Größen und Aufdeckmodi. Ein experimentelles Limit für Logikstarts wurde verworfen, weil es die Generierung stark beeinträchtigte. Browser- und Gerätetests stehen aus. Alte laufende Spielstände werden nicht übernommen; Bestzeiten bleiben erhalten.
+
+## 0.6.0
+- 19 vorhandene Engine-Tests erfolgreich, einschließlich 900 normaler Spielstarts.
+- JavaScript-Syntax geprüft. Spielstandschema unverändert.
+- Browser-/Gerätetests, native Builds, Audio/Vibration und Vollbild auf realen Geräten noch offen.
+- Keine neue Icon-Grafik; bestehende Assets bleiben erhalten.
