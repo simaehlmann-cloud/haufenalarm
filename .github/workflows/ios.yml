@@ -10,5 +10,5 @@ jobs:
           node-version: '22'
       - run: npm install
       - run: npm test
-      - run: npx cap add ios && npx cap sync ios
+      - run: (npx cap add ios --packagemanager SPM || true) && npx cap sync ios
       - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
