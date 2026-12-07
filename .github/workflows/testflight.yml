@@ -20,8 +20,6 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
       BUNDLE_ID: de.wisdompeak.haufenalarm
-      OUT_DIR: ${{ runner.temp }}/signing
-      KC: ${{ runner.temp }}/signing.keychain-db
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,6 +27,8 @@ jobs:
           node-version: '22'
       - name: Check secrets and tools
         run: |
+          echo "OUT_DIR=$RUNNER_TEMP/signing" >> "$GITHUB_ENV"
+          echo "KC=$RUNNER_TEMP/signing.keychain-db" >> "$GITHUB_ENV"
           for v in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
             eval "val=\${$v}"
             if [ -z "$val" ]; then echo "::error::Secret $v fehlt"; exit 1; fi
