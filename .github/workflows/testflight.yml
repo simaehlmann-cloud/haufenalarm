@@ -1,12 +1,15 @@
 name: iOS TestFlight Upload
 # Builds the iOS app on a GitHub macOS runner and uploads it to App Store Connect. No Mac needed.
-# For each run a temporary Apple Distribution certificate and App Store profile are created
-# through the App Store Connect API and removed again at the end.
+# For each run a temporary App Store profile (and, without DIST_P12_BASE64, a temporary
+# Apple Distribution certificate) is created through the App Store Connect API and removed at the end.
 # Required repository secrets (Settings > Secrets and variables > Actions):
 #   APPLE_TEAM_ID   10-character Team ID (developer.apple.com > Account > Membership details)
 #   ASC_KEY_ID      Key ID of the App Store Connect API key (role: Admin)
 #   ASC_ISSUER_ID   Issuer ID shown above the key list
 #   ASC_KEY_P8      full text of the downloaded AuthKey_XXXX.p8 file, including the BEGIN/END lines
+# Optional, to reuse an existing distribution certificate instead of a temporary one:
+#   DIST_P12_BASE64     the .p12 file as Base64 text
+#   DIST_P12_PASSWORD   its password
 on: workflow_dispatch
 permissions:
   contents: read
@@ -19,6 +22,8 @@ jobs:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      DIST_P12_BASE64: ${{ secrets.DIST_P12_BASE64 }}
+      DIST_P12_PASSWORD: ${{ secrets.DIST_P12_PASSWORD }}
       BUNDLE_ID: de.wisdompeak.haufenalarm
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +41,7 @@ jobs:
           xcodebuild -version
       - name: Prepare iOS project (tests, icons, version, build number)
         run: sh scripts/ios-setup.sh "${{ github.run_number }}.${{ github.run_attempt }}"
-      - name: Create temporary distribution certificate and profile
+      - name: Create temporary App Store profile
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet cryptography
