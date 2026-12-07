@@ -12,3 +12,9 @@ header{padding:12px 16px;border-radius:14px;position:relative}header h1{font-siz
 [hidden]{display:none!important}.contrast #board .open[data-num]{color:#111}.contrast.dark #board .open[data-num]{color:#111}#board button:focus-visible{outline-offset:-3px}
 
 .face{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.faceLabel{font-size:12px;font-weight:600;white-space:nowrap}
+
+/* 0.9.2: safe areas for the iOS app and a board-first layout on phones */
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.native body,.native button,.native select{-webkit-tap-highlight-color:transparent}
+@media(max-width:520px){main{padding:8px 10px}header{padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}header h1{font-size:1.45rem;margin:0;order:-1}.languages{float:none;gap:6px}.languages button{padding:3px 8px}.settings{margin:6px 0;padding:8px 12px}#status{margin:6px 0;font-size:.95rem}.tools{flex-wrap:nowrap;margin:6px 0}.tools button{flex:1 1 0;min-width:0;padding:6px 4px;white-space:nowrap}.stats{margin:6px 0;gap:6px}.stat{padding:4px;gap:0}.stat strong{font-size:22px}.face{font-size:24px;padding:2px 8px}.faceLabel{display:none}}
+@media(max-width:360px){.tools button{font-size:14px}}

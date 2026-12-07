@@ -1,5 +1,7 @@
 # Haufenalarm – Die Parkdetektive
-Gewaltfreies Gelegenheitsspiel. Version 0.9.1, zweisprachiger Prototyp ohne Werbung, Tracking oder Server. Einzelspiel und lokales Duell, drei Schwierigkeitsgrade, sichere erste Öffnung, Markierungen, Timer und Offline-PWA.
+**TestFlight:** Schritt-für-Schritt-Anleitung in [TESTFLIGHT.md](TESTFLIGHT.md), Einrichtung per `sh scripts/ios-setup.sh`.
+
+Gewaltfreies Gelegenheitsspiel. Version 0.9.2, zweisprachiger Prototyp ohne Werbung, Tracking oder Server. Einzelspiel und lokales Duell, drei Schwierigkeitsgrade, sichere erste Öffnung, Markierungen, Timer und Offline-PWA.
 
 ## Lokal starten
 Node.js 22 für Tests und native Builds. Für die Webversion genügt Python 3:
@@ -36,7 +38,7 @@ www/ statische App und Spielengine; tests/ Logiktests; .github/workflows/ Pages 
 Prototyp; native Builds, Store-Einreichung und Browser-/Gerätetests müssen noch durchgeführt werden. Keine Lizenz vorgegeben; vor öffentlicher Weitergabe gewünschte Lizenz ergänzen.
 
 ## Version 0.3
-Klassische Größen: 9 × 9 / 10, 16 × 16 / 40, 30 × 16 / 99. Normales Spiel startet mit genau einem Zahlenfeld; Logikfelder können größere Startbereiche öffnen. Aufdeckmodi Klassisch, Begrenzt und Einzelfeld; Ohne-Raten optional, Tagesrätsel weiterhin logisch geprüft und klassisch. Bestzeiten nach Aufdeckmodus getrennt.
+Klassische Größen: 9 × 9 / 10, 16 × 16 / 40, 30 × 16 / 99. Normales Spiel: Das erste Feld und seine Nachbarn sind haufenfrei (seit 0.9.2), der erste Zug öffnet also einen Bereich. Logikfelder prüfen zusätzlich die Lösbarkeit. Aufdeckmodi Klassisch, Begrenzt und Einzelfeld; Ohne-Raten optional, Tagesrätsel weiterhin logisch geprüft und klassisch. Bestzeiten nach Aufdeckmodus getrennt.
 
 ## Version 0.5.0
 Deutsch/Englisch per Flagge, lokal gespeicherte Sprache, vier offline verfügbare Rechtstexte nach Drawmory-Vorlage. Betreiberangaben und Rechtstexte vor Veröffentlichung prüfen. Capacitor bleibt unverändert.

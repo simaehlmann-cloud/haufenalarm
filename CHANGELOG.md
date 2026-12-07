@@ -1,3 +1,11 @@
+## 0.9.2 – TestFlight-Vorbereitung
+- Erster Zug im normalen Spiel: Startfeld und Nachbarn sind haufenfrei, kein Raten beim zweiten Zug.
+- Kompakteres iPhone-Layout: Spielfeld 9 × 9 komplett sichtbar, Feldgröße passt sich schmalen Displays an, Safe Areas (Notch) berücksichtigt.
+- Vollbild-Knopf in der nativen App ausgeblendet.
+- Bundle-ID de.wisdompeak.haufenalarm, Capacitor 7.4+ mit Swift Package Manager (ohne CocoaPods), package-lock.json eingecheckt.
+- App-Icon 1024 px und Startbildschirm in resources/, Skript scripts/ios-setup.sh (Icons, Verschlüsselungsvermerk, Versions- und Buildnummer).
+- Datenschutzerklärung um native App und TestFlight ergänzt.
+
 ## 0.9.1 – Neustart und Veröffentlichung
 - Sichtbare zweisprachige Neustartbeschriftung.
 - Versionsprüfung vor Pages-Deployment; Netzwerkprüfung bei Navigation mit konsistentem Offline-Fallback.
