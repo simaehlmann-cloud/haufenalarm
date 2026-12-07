@@ -1,3 +1,7 @@
+## 0.9.1 – Neustart und Veröffentlichung
+- Sichtbare zweisprachige Neustartbeschriftung.
+- Versionsprüfung vor Pages-Deployment; Netzwerkprüfung bei Navigation mit konsistentem Offline-Fallback.
+
 ## 0.9.0 – Release Candidate
 
 - Konsistente Offline-Cache-Versionen und manuelle Update-Freigabe.
