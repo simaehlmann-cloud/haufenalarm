@@ -31,7 +31,7 @@ GitHub > Repository > Settings > Secrets and variables > Actions > „New reposi
 Secrets sind auch bei einem öffentlichen Repository nicht sichtbar.
 
 ## 5. Build hochladen
-GitHub > Actions > „iOS TestFlight Upload“ > Run workflow. Dauer etwa 10–20 Minuten. Bei Rot: auf den fehlgeschlagenen Schritt klicken und die letzten Zeilen kopieren.
+GitHub > Actions > „iOS TestFlight Upload“ > Run workflow. Dauer etwa 10–20 Minuten. Der Workflow legt für jeden Lauf über den API-Schlüssel ein vorübergehendes Verteilungszertifikat „Haufenalarm CI“ und ein Profil an und entfernt beide am Ende wieder. Apple schickt dazu evtl. eine Info-Mail; bereits hochgeladene Builds bleiben gültig. Bei Rot: auf den fehlgeschlagenen Schritt klicken und die letzten Zeilen kopieren.
 
 ## 6. TestFlight
 1. App Store Connect > Haufenalarm > TestFlight. Der Build erscheint nach 5–30 Minuten. Die Verschlüsselungsfrage ist schon beantwortet.
