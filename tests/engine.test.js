@@ -20,3 +20,5 @@ test('Markierungslimit und Entfernen',()=>{let g=create(3,1);assert.ok(move(g,0,
 test('Schnellaufdecken mit korrekter Markierung',()=>{let g=create(3,1,1,{revealMode:'single'});seed(g,0,()=>0);move(g,0);move(g,1,true);assert.ok(move(g,0));assert.ok(g.cells[3].open&&g.cells[4].open);});
 test('Schnellaufdecken mit falscher Markierung verliert',()=>{let g=create(3,1,1,{revealMode:'single'});seed(g,0,()=>0);move(g,0);move(g,3,true);assert.ok(move(g,0));assert.ok(g.ended&&!g.won);});
 test('Schnellaufdecken ohne passende Anzahl bleibt wirkungslos',()=>{let g=create(3,1);seed(g,0,()=>0);move(g,0);assert.equal(move(g,0),false);});
+
+test('Normaler erster Klick öffnet genau ein Zahlenfeld',()=>{for(const [n,c] of Object.values(levels))for(const mode of ['classic','limited','single'])for(let k=0;k<100;k++){let g=create(n,c,1,{rows:n===30?16:n,revealMode:mode});let i=k%g.cells.length;assert.ok(move(g,i,false,seededRandom(`${n}-${mode}-${k}`)));assert.equal(g.cells.filter(c=>c.open).length,1);assert.ok(g.cells[i].num>0);assert.equal(g.cells.filter(c=>c.mine).length,c);}});
